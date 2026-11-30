@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: jagreehal/autoratchet@v0.6.0
+      - uses: jagreehal/autoratchet@v0.7.0
         with:
           path: src tests examples migrate workshop
           override-approval: review
