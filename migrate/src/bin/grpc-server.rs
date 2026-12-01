@@ -21,7 +21,7 @@ impl Greeter for MyGreeter {
         // trace and opened `helloworld.Greeter/SayHello` with the RPC attributes.
         let name = request.into_inner().name;
         std::thread::sleep(std::time::Duration::from_millis(20));
-        autotel::ctx().add_event(format!("Got name: {name:?}"), Default::default());
+        autotel::ctx().add_event(format!("Got name: {name:?}"), autotel::Attributes::new());
         Ok(Response::new(HelloReply {
             message: format!("Hello {name}!"),
         }))

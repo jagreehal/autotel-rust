@@ -185,7 +185,7 @@ The [Rust OpenTelemetry Workshop](workshop/README.md) teaches it in thirteen par
 ## Axum
 
 ```toml
-autotel = { version = "0.3", features = ["axum"] }
+autotel = { version = "0.4", features = ["axum"] }
 ```
 
 ```rust
@@ -218,7 +218,7 @@ async fn main() -> anyhow::Result<()> {
 ## gRPC
 
 ```toml
-autotel = { version = "0.3", features = ["tonic"] }
+autotel = { version = "0.4", features = ["tonic"] }
 ```
 
 ```rust,ignore

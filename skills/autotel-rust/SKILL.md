@@ -17,7 +17,7 @@ Add `autotel` as the only telemetry dependency. `init` builds the exporters, pro
 
 ```toml
 [dependencies]
-autotel = { version = "0.3", features = ["axum"] } # optional: axum, tonic, grpc, sqlx
+autotel = { version = "0.4", features = ["axum"] } # optional: axum, tonic, grpc, sqlx
 ```
 
 ```rust
@@ -50,7 +50,7 @@ async fn main() -> anyhow::Result<()> {
 | Error type and cause chain on the span | `ctx.record_exception(&err)` |
 | Panics on the active span and in logs | `install_panic_hook()` after `init` |
 | Set a span kind | `trace_kind("name", SpanKind::Consumer, \|ctx\| ..)` |
-| Attributes and events | `ctx.set_attribute(k, v)`, `ctx.set_attributes(..)`, `ctx.add_event(..)` |
+| Attributes and events | `ctx.set_attribute(k, v)`, `ctx.set_attributes(..)`, `ctx.add_event(name, [(k, v)])` |
 | Current span from anywhere | `autotel::ctx()` or `current_context()` |
 | `#[instrument]` spans in the same trace | `span_bridge()` layer |
 | Logs linked to spans | `log_bridge()` layer; `JsonWithTraceIds` for stdout |

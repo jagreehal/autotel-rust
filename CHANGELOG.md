@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- `TraceContext::add_event` takes any `(key, value)` pairs, such as `[("order.id", "ord_42")]`, or an `Attributes` map. Pass `Attributes::new()` for an event with no attributes.
+
 ## 0.3.0
 
 - `autotel::tonic::client(channel)` records gRPC CLIENT spans and `rpc.client.call.duration` with `server.address` and `server.port`, sends `traceparent` and `baggage`, and returns tonic's own `Status` for channel and body errors.

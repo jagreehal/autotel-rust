@@ -78,10 +78,7 @@ where
                     if let Err(rollback) = tx.rollback().await {
                         context.add_event(
                             "db.transaction.rollback_error",
-                            crate::Attributes::from([(
-                                "exception.message".into(),
-                                serde_json::Value::String(rollback.to_string()),
-                            )]),
+                            [("exception.message", rollback.to_string())],
                         );
                     }
                     context.set_attribute("db.transaction.outcome", "rollback");
