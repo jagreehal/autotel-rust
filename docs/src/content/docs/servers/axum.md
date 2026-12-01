@@ -4,7 +4,7 @@ description: Trace an axum server with one layer.
 ---
 
 ```toml
-autotel = { version = "0.3", features = ["axum"] }
+autotel = { version = "0.4", features = ["axum"] }
 ```
 
 ```rust

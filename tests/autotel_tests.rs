@@ -164,6 +164,27 @@ async fn record_exception_keeps_type_and_cause_chain() {
     assert_eq!(span.attributes["error.type"], json!("autotel_tests::Outer"));
 }
 
+#[tokio::test(flavor = "current_thread")]
+async fn add_event_takes_key_value_pairs() {
+    let collector = TraceCollector::new("tests").unwrap();
+    trace("event.span", |ctx| async move {
+        ctx.add_event(
+            "order.placed",
+            [("order.id", "ord_42"), ("order.status", "new")],
+        );
+        ctx.add_event(
+            "order.paid",
+            Attributes::from([("paid".to_owned(), json!(true))]),
+        );
+    })
+    .await;
+    let span = collector.expect_span("event.span");
+    assert_eq!(span.events[0].name, "order.placed");
+    assert_eq!(span.events[0].attributes["order.id"], json!("ord_42"));
+    assert_eq!(span.events[0].attributes["order.status"], json!("new"));
+    assert_eq!(span.events[1].attributes["paid"], json!(true));
+}
+
 #[test]
 fn invalid_otlp_header_fails_init() {
     let error = init(AutotelConfig::new("headers").otlp_headers([("bad name", "v")]))

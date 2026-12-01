@@ -517,8 +517,27 @@ impl TraceContext {
         self
     }
 
-    pub fn add_event(&self, name: impl Into<String>, attributes: Attributes) -> &Self {
+    /// Add a span event. Attributes are any `(key, value)` pairs, such as
+    /// `[("order.id", "ord_42")]` or an [`Attributes`] map.
+    pub fn add_event<K, V>(
+        &self,
+        name: impl Into<String>,
+        attributes: impl IntoIterator<Item = (K, V)>,
+    ) -> &Self
+    where
+        K: Into<String>,
+        V: Serialize,
+    {
         let name = name.into();
+        let attributes: Attributes = attributes
+            .into_iter()
+            .map(|(key, value)| {
+                (
+                    key.into(),
+                    serde_json::to_value(value).unwrap_or(Value::Null),
+                )
+            })
+            .collect();
         self.inner
             .lock()
             .expect("span mutex")

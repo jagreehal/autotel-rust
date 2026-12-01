@@ -32,7 +32,7 @@ description: Every signal autotel records, and which API to reach for.
 | Error type and cause chain on the span | `ctx.record_exception(&err)` |
 | Panics on the active span and in logs | `install_panic_hook()` after `init` |
 | Set a span kind | `trace_kind("name", SpanKind::Consumer, \|ctx\| ..)` |
-| Attributes and events | `ctx.set_attribute(k, v)`, `ctx.set_attributes(..)`, `ctx.add_event(..)` |
+| Attributes and events | `ctx.set_attribute(k, v)`, `ctx.set_attributes(..)`, `ctx.add_event(name, [(k, v)])` |
 | Current span from anywhere | `autotel::ctx()` or `current_context()` |
 | `#[instrument]` spans in the same trace | `span_bridge()` layer |
 | Logs linked to spans | `log_bridge()` layer; `JsonWithTraceIds` for stdout |

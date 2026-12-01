@@ -572,12 +572,6 @@ fn dollar_quote_end(chars: &[char], start: usize) -> DollarQuote {
 
 pub fn warn(message: &str) {
     if let Some(context) = current_context() {
-        context.add_event(
-            "log",
-            Attributes::from([
-                ("log.message".into(), Value::String(message.into())),
-                ("log.method".into(), Value::String("warn".into())),
-            ]),
-        );
+        context.add_event("log", [("log.message", message), ("log.method", "warn")]);
     }
 }
